@@ -38,12 +38,12 @@ export const mediaShowcase: MediaItem[] = [
 
 export const experiences: Experience[] = [
   {
-    period: 'Août 2024 – Présent',
-    title: 'Électricien de Maintenance Industrielle',
+    period: '05 août 2024 – 05 août 2026',
+    title: 'Électricien de maintenance',
     company: 'Bénin Textile Corporation (BTC)',
     location: 'Sékou / Bénin',
-    badge: 'Poste Actuel (CDI)',
-    description: 'Je pilote la sécurité opérationnelle ainsi que la maintenance préventive et corrective de l’ensemble du parc électrique et électromécanique de l’usine.',
+    badge: 'Expérience professionnelle',
+    description: 'J’ai assuré la maintenance préventive et corrective du parc électrique et électromécanique de l’usine.',
     missions: [
       'Je réalise la maintenance préventive et corrective des installations électriques industrielles',
       'J’exploite et maintiens les réseaux HT, BT et TBT',
@@ -54,6 +54,17 @@ export const experiences: Experience[] = [
       'Je diagnostique les moteurs électriques et les équipements électromécaniques',
       'Je rédige mes rapports d’intervention',
       'J’applique les normes de sécurité industrielle et les procédures HSE',
+    ],
+  },
+  {
+    period: '05 août 2026 – 05 novembre 2026',
+    title: 'Superviseur Électricien de maintenance',
+    company: 'Bénin Textile Corporation (BTC)',
+    location: 'Sékou / Bénin',
+    badge: 'Expérience professionnelle',
+    description: 'J’ai exercé la fonction de Superviseur Électricien de maintenance chez Bénin Textile Corporation.',
+    missions: [
+      'Supervision de la maintenance préventive et corrective des installations électriques industrielles',
     ],
   },
   {

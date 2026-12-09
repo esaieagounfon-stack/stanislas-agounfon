@@ -42,7 +42,7 @@ export function Presentation() {
         <div className="presentation-grid">
           <div className="presentation-copy">
             <h2>Je mets mon <em>savoir-faire industriel</em> au cœur de chaque intervention.</h2>
-            <p>Basé à Sékou (Bénin) et en poste à <strong>Bénin Textile Corporation (BTC)</strong>, j’interviens sur le diagnostic, la prévention des pannes, les transformateurs, les armoires de distribution et les sources de secours.</p>
+            <p>Basé à Cotonou (Bénin) et en poste à <strong>Bénin Textile Corporation (BTC)</strong>, j’interviens sur le diagnostic, la prévention des pannes, les transformateurs, les armoires de distribution et les sources de secours.</p>
             <div className="inline-actions">
               <a className="button button-secondary" href="#expertises"><Compass size={16} />Explorer en détail</a>
               <span>Diplômé ENSGEP 2024</span>
@@ -115,6 +115,7 @@ export function Expertise() {
 
 export function Experiences() {
   const experienceImages = [
+    '/images/exp-btc-cellule-htbt.jpg',
     '/images/exp-btc-cellule-htbt.jpg',
     '/images/exp-maintenance-automate.jpg',
     '/images/realisation-lignes-chantier.jpg',
@@ -283,7 +284,7 @@ export function ContactSection() {
             <a href="tel:+2290141574843"><div className="icon-box small"><Phone size={19} /></div><div><span>Appel uniquement</span><strong>+229 01 41 57 48 43</strong></div></a>
             <a href="https://wa.me/2290198237168" target="_blank" rel="noreferrer"><div className="icon-box small"><MessageSquare size={19} /></div><div><span>Appel & WhatsApp</span><strong>+229 01 98 23 71 68</strong></div></a>
             <a href="mailto:manonfiagounfon@gmail.com"><div className="icon-box small"><Mail size={19} /></div><div><span>E-mail officiel</span><strong>manonfiagounfon@gmail.com</strong></div></a>
-            <div><div className="icon-box small"><MapPin size={19} /></div><div><span>Résidence</span><strong>Sékou (Bénin)</strong></div></div>
+            <div><div className="icon-box small"><MapPin size={19} /></div><div><span>Résidence</span><strong>Cotonou (Bénin)</strong></div></div>
             <div className="social-links" aria-label="Réseaux sociaux">
               <a href="https://www.facebook.com/stanislas.agounfon" target="_blank" rel="noreferrer" aria-label="Facebook"><FaFacebookF /></a>
               <a href="https://wa.me/2290198237168" target="_blank" rel="noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>

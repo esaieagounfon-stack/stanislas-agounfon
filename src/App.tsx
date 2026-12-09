@@ -66,7 +66,7 @@ export default function App() {
       <PaperPlaneDrawerFooter
         brand="Stanislas Agounfon"
         copyright={`© ${new Date().getFullYear()} Manonfi Stanislas AGOUNFON`}
-        tagline={'Électromécanicien industriel\nSékou, Bénin'}
+        tagline={'Électromécanicien industriel\nCotonou, Bénin'}
         height="520px"
         drawerHeight="clamp(190px, 28vw, 320px)"
         drawerImage="/images/hero-principal-btc.jpg"
