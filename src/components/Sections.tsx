@@ -15,7 +15,11 @@ export function Hero({ onOpenCv }: CvProps) {
       <div className="hero-overlay" />
       <div className="hero-content">
         <div className="status-pill"><span /> Électromécanicien • Bénin Textile Corporation</div>
-        <h1>Manonfi<span className="hero-name-break"><br /></span> Stanislas<br /><em>Agounfon</em></h1>
+        <h1 data-scroll-reveal>
+          <span className="title-reveal-frame">
+            <span className="title-reveal-content">Manonfi<span className="hero-name-break"><br /></span> Stanislas<br /><em>Agounfon</em></span>
+          </span>
+        </h1>
         <p>Je mets mon expertise au service de la maintenance préventive et corrective des installations électriques industrielles HT / BT / TBT et des équipements motorisés.</p>
         <div className="hero-actions">
           <a className="button button-primary" href="#contact">Me contacter</a>
@@ -38,29 +42,38 @@ export function Presentation() {
   return (
     <section id="presentation" className="section presentation-section">
       <div className="container">
+        <ChapterLabel chapter="I" title="Présentation & profil" />
         <p className="eyebrow">Stanislas Agounfon • Électromécanique</p>
         <div className="presentation-grid">
           <div className="presentation-copy">
-            <h2>Je mets mon <em>savoir-faire industriel</em> au cœur de chaque intervention.</h2>
+            <h2 data-scroll-reveal>
+              <span className="title-reveal-frame">
+                <span className="title-reveal-content">Je mets mon <em>savoir-faire industriel</em> au cœur de chaque intervention.</span>
+              </span>
+            </h2>
             <p>Basé à Cotonou (Bénin) et en poste à <strong>Bénin Textile Corporation (BTC)</strong>, j’interviens sur le diagnostic, la prévention des pannes, les transformateurs, les armoires de distribution et les sources de secours.</p>
             <div className="inline-actions">
               <a className="button button-secondary" href="#expertises"><Compass size={16} />Explorer en détail</a>
               <span>Diplômé ENSGEP 2024</span>
             </div>
           </div>
-          <div className="showcase-card">
-            <div className="showcase-image">
-              <img src={active.image} alt={active.title} />
-              <span className="image-tag">{active.tag}</span>
-              <div className="image-caption"><p>{active.subtitle}</p><h3>{active.title}</h3></div>
+          <div className="field-gallery">
+            <p className="field-gallery-title">Interventions</p>
+            <div className="showcase-card" data-scroll-reveal>
+              <div className="showcase-image">
+                <img src={active.image} alt={active.title} />
+                <span className="image-tag">{active.tag}</span>
+                <div className="image-caption"><p>{active.subtitle}</p><h3>{active.title}</h3></div>
+              </div>
+              <div className="thumbnails">
+                {mediaShowcase.map((item, index) => (
+                  <button type="button" key={item.title} onClick={() => setActiveIndex(index)} className={index === activeIndex ? 'active' : ''} aria-label={`Afficher ${item.title}`}>
+                    <img src={item.image} alt="" />
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="thumbnails">
-              {mediaShowcase.map((item, index) => (
-                <button type="button" key={item.title} onClick={() => setActiveIndex(index)} className={index === activeIndex ? 'active' : ''} aria-label={`Afficher ${item.title}`}>
-                  <img src={item.image} alt="" />
-                </button>
-              ))}
-            </div>
+            <p className="field-gallery-title">Industrielles</p>
           </div>
         </div>
       </div>
@@ -85,7 +98,7 @@ export function Expertise() {
   return (
     <section id="expertises" className="section section-dark">
       <div className="container">
-        <SectionHeading overline="Compétences opérationnelles" title="Domaines d’expertise technique" />
+        <SectionHeading chapter="II" chapterTitle="Domaines d’expertise technique" overline="Compétences opérationnelles" title="Domaines d’expertise technique" />
         <div className="filter-tabs" role="tablist" aria-label="Filtrer les compétences">
           {skillCategories.map((category) => (
             <button type="button" role="tab" aria-selected={activeTab === category.id} key={category.id} onClick={() => setActiveTab(category.id)} className={activeTab === category.id ? 'active' : ''}>
@@ -96,9 +109,11 @@ export function Expertise() {
         <div className="skills-grid">
           {filtered.map((skill) => {
             const Icon = skill.icon
-            const image = skillImages[skills.indexOf(skill)]
+            const skillIndex = skills.indexOf(skill)
+            const image = skillImages[skillIndex]
             return (
               <article className="skill-card" key={skill.title}>
+                {skillIndex < 4 && <span className="skill-number" aria-hidden="true">{String(skillIndex + 1).padStart(2, '0')}</span>}
                 <img className="skill-card-image" src={image} alt="" loading="lazy" />
                 <div className="icon-box"><Icon size={24} /></div>
                 <h3>{skill.title}</h3>
@@ -123,10 +138,10 @@ export function Experiences() {
   return (
     <section id="experiences" className="section">
       <div className="container">
-        <SectionHeading overline="Chronologie de terrain" title="Expériences professionnelles" />
+        <SectionHeading chapter="III" chapterTitle="Expériences de terrain (BTC)" overline="Chronologie de terrain" title="Expériences professionnelles" />
         <div className="experience-list">
           {experiences.map((experience, index) => (
-            <article className="experience-card" key={`${experience.period}-${experience.title}`}>
+            <article className="experience-card" data-scroll-reveal key={`${experience.period}-${experience.title}`}>
               <img className="experience-image" src={experienceImages[index]} alt={experience.title} />
               <header>
                 <div>
@@ -155,12 +170,12 @@ export function EducationSection() {
   return (
     <section id="formations" className="section section-dark">
       <div className="container">
-        <SectionHeading overline="Parcours d’études" title="Formations & diplômes" />
+        <SectionHeading chapter="IV" chapterTitle="Cursus & diplômes (ENSGEP)" overline="Parcours d’études" title="Formations & diplômes" />
         <div className="education-grid">
           {education.map((item) => {
             const Icon = item.icon
             return (
-              <article className="education-card" key={`${item.year}-${item.degree}`}>
+              <article className="education-card" data-scroll-reveal key={`${item.year}-${item.degree}`}>
                 <div className="education-top"><span>{item.year}</span><div className="icon-box small"><Icon size={20} /></div></div>
                 <h3>{item.degree}</h3>
                 <p className="school">{item.school}</p>
@@ -187,10 +202,10 @@ export function ToolsSection() {
   return (
     <section id="outils" className="section">
       <div className="container">
-        <SectionHeading overline="Maîtrise logicielle & appareils" title="Outils & matériel technique" />
+        <SectionHeading chapter="V" chapterTitle="Outils, logiciels & matériel" overline="Maîtrise logicielle & appareils" title="Outils & matériel technique" />
         <div className="tools-grid">
           {tools.map((tool, index) => (
-            <article className="tool-card" key={tool.name}>
+            <article className="tool-card" data-scroll-reveal key={tool.name}>
               <img className="tool-card-image" src={toolImages[index]} alt="" loading="lazy" />
               <div className="icon-box small">{tool.category === 'Software' ? <Terminal size={20} /> : <Settings size={20} />}</div>
               <div><div className="tool-title"><h3>{tool.name}</h3><span>{tool.category}</span></div><p className="tool-type">{tool.type}</p><p>{tool.desc}</p></div>
@@ -330,8 +345,17 @@ export function ContactSection() {
   )
 }
 
-function SectionHeading({ overline, title }: { overline: string; title: string }) {
+function SectionHeading({ overline, title, chapter, chapterTitle }: { overline: string; title: string; chapter?: string; chapterTitle?: string }) {
   return (
-    <div className="section-heading"><h2>{overline}</h2><p>{title}</p><span /></div>
+    <div className="section-heading" data-scroll-reveal>
+      {chapter && chapterTitle && <ChapterLabel chapter={chapter} title={chapterTitle} />}
+      <h2><span className="title-reveal-frame"><span className="title-reveal-content">{overline}</span></span></h2>
+      <p><span className="title-reveal-frame"><span className="title-reveal-content">{title}</span></span></p>
+      <span />
+    </div>
   )
+}
+
+function ChapterLabel({ chapter, title }: { chapter: string; title: string }) {
+  return <p className="chapter-label">Chapitre {chapter} <span aria-hidden="true">—</span> {title}</p>
 }
