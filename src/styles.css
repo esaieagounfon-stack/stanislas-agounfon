@@ -96,7 +96,7 @@ img { display: block; max-width: 100%; }
   to { transform: translateY(-100%); visibility: hidden; }
 }
 
-.container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.container { width: min(1440px, calc(100% - 64px)); margin: 0 auto; }
 .section { padding: 96px 0; border-top: 1px solid #253528; scroll-margin-top: 88px; }
 .section-dark { background: #101711; }
 .chapter-label { margin: 0 0 18px; color: var(--olive); text-align: center; text-transform: uppercase; letter-spacing: .13em; font: 700 10px/1.5 ui-monospace, monospace; }

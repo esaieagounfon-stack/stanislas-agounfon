@@ -112,8 +112,8 @@ export function Expertise() {
             const skillIndex = skills.indexOf(skill)
             const image = skillImages[skillIndex]
             return (
-              <article className="skill-card" key={skill.title}>
-                {skillIndex < 4 && <span className="skill-number" aria-hidden="true">{String(skillIndex + 1).padStart(2, '0')}</span>}
+              <article className="skill-card" data-scroll-reveal key={skill.title}>
+                <span className="skill-number" aria-hidden="true">{String(skillIndex + 1).padStart(2, '0')}</span>
                 <img className="skill-card-image" src={image} alt="" loading="lazy" />
                 <div className="icon-box"><Icon size={24} /></div>
                 <h3>{skill.title}</h3>
